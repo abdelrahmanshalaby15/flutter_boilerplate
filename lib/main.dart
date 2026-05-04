@@ -5,5 +5,5 @@ import 'package:flutter_boilerplate/core/di/injection.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
-  runApp(App());
+  runApp(const App());
 }

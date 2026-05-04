@@ -1,3 +1,7 @@
+# Local compile-time defines (copy from .env.development.example)
+.env
+.env.development
+
 # Miscellaneous
 *.class
 *.log

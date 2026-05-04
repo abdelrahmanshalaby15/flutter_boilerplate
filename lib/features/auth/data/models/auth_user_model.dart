@@ -1,3 +1,5 @@
+// ignore_for_file: invalid_annotation_target
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:flutter_boilerplate/features/auth/domain/entities/auth_user.dart';
 
@@ -10,6 +12,7 @@ class AuthUserModel with _$AuthUserModel {
     required String id,
     required String email,
     required String token,
+    @JsonKey(name: 'refresh_token') String? refreshToken,
   }) = _AuthUserModel;
 
   const AuthUserModel._();

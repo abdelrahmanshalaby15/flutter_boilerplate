@@ -13,20 +13,12 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
 
   @override
   Future<HomeDataModel> getHomeData() async {
-    try {
-      final response = await _dio.get<Map<String, dynamic>>('/home');
-      final data = response.data;
-      if (data == null) {
-        throw const ServerException('Empty response data');
-      }
-      return HomeDataModel.fromJson(data);
-    } on DioException catch (exception) {
-      throw ServerException(
-        exception.response?.data?.toString() ??
-            exception.message ??
-            'Network error',
-      );
+    final response = await _dio.get<Map<String, dynamic>>('/home');
+    final data = response.data;
+    if (data == null) {
+      throw const ServerException('Empty response data');
     }
+    return HomeDataModel.fromJson(data);
   }
 }
 

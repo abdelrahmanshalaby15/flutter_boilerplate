@@ -24,6 +24,8 @@ mixin _$AuthUserModel {
   String get id => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
   String get token => throw _privateConstructorUsedError;
+  @JsonKey(name: 'refresh_token')
+  String? get refreshToken => throw _privateConstructorUsedError;
 
   /// Serializes this AuthUserModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -42,7 +44,12 @@ abstract class $AuthUserModelCopyWith<$Res> {
     $Res Function(AuthUserModel) then,
   ) = _$AuthUserModelCopyWithImpl<$Res, AuthUserModel>;
   @useResult
-  $Res call({String id, String email, String token});
+  $Res call({
+    String id,
+    String email,
+    String token,
+    @JsonKey(name: 'refresh_token') String? refreshToken,
+  });
 }
 
 /// @nodoc
@@ -59,7 +66,12 @@ class _$AuthUserModelCopyWithImpl<$Res, $Val extends AuthUserModel>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = null, Object? email = null, Object? token = null}) {
+  $Res call({
+    Object? id = null,
+    Object? email = null,
+    Object? token = null,
+    Object? refreshToken = freezed,
+  }) {
     return _then(
       _value.copyWith(
             id: null == id
@@ -74,6 +86,10 @@ class _$AuthUserModelCopyWithImpl<$Res, $Val extends AuthUserModel>
                 ? _value.token
                 : token // ignore: cast_nullable_to_non_nullable
                       as String,
+            refreshToken: freezed == refreshToken
+                ? _value.refreshToken
+                : refreshToken // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -89,7 +105,12 @@ abstract class _$$AuthUserModelImplCopyWith<$Res>
   ) = __$$AuthUserModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, String email, String token});
+  $Res call({
+    String id,
+    String email,
+    String token,
+    @JsonKey(name: 'refresh_token') String? refreshToken,
+  });
 }
 
 /// @nodoc
@@ -105,7 +126,12 @@ class __$$AuthUserModelImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = null, Object? email = null, Object? token = null}) {
+  $Res call({
+    Object? id = null,
+    Object? email = null,
+    Object? token = null,
+    Object? refreshToken = freezed,
+  }) {
     return _then(
       _$AuthUserModelImpl(
         id: null == id
@@ -120,6 +146,10 @@ class __$$AuthUserModelImplCopyWithImpl<$Res>
             ? _value.token
             : token // ignore: cast_nullable_to_non_nullable
                   as String,
+        refreshToken: freezed == refreshToken
+            ? _value.refreshToken
+            : refreshToken // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -132,6 +162,7 @@ class _$AuthUserModelImpl extends _AuthUserModel {
     required this.id,
     required this.email,
     required this.token,
+    @JsonKey(name: 'refresh_token') this.refreshToken,
   }) : super._();
 
   factory _$AuthUserModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -143,10 +174,13 @@ class _$AuthUserModelImpl extends _AuthUserModel {
   final String email;
   @override
   final String token;
+  @override
+  @JsonKey(name: 'refresh_token')
+  final String? refreshToken;
 
   @override
   String toString() {
-    return 'AuthUserModel(id: $id, email: $email, token: $token)';
+    return 'AuthUserModel(id: $id, email: $email, token: $token, refreshToken: $refreshToken)';
   }
 
   @override
@@ -156,12 +190,14 @@ class _$AuthUserModelImpl extends _AuthUserModel {
             other is _$AuthUserModelImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.email, email) || other.email == email) &&
-            (identical(other.token, token) || other.token == token));
+            (identical(other.token, token) || other.token == token) &&
+            (identical(other.refreshToken, refreshToken) ||
+                other.refreshToken == refreshToken));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, email, token);
+  int get hashCode => Object.hash(runtimeType, id, email, token, refreshToken);
 
   /// Create a copy of AuthUserModel
   /// with the given fields replaced by the non-null parameter values.
@@ -182,6 +218,7 @@ abstract class _AuthUserModel extends AuthUserModel {
     required final String id,
     required final String email,
     required final String token,
+    @JsonKey(name: 'refresh_token') final String? refreshToken,
   }) = _$AuthUserModelImpl;
   const _AuthUserModel._() : super._();
 
@@ -194,6 +231,9 @@ abstract class _AuthUserModel extends AuthUserModel {
   String get email;
   @override
   String get token;
+  @override
+  @JsonKey(name: 'refresh_token')
+  String? get refreshToken;
 
   /// Create a copy of AuthUserModel
   /// with the given fields replaced by the non-null parameter values.

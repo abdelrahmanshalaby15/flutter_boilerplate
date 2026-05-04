@@ -11,6 +11,7 @@ _$AuthUserModelImpl _$$AuthUserModelImplFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       email: json['email'] as String,
       token: json['token'] as String,
+      refreshToken: json['refresh_token'] as String?,
     );
 
 Map<String, dynamic> _$$AuthUserModelImplToJson(_$AuthUserModelImpl instance) =>
@@ -18,4 +19,5 @@ Map<String, dynamic> _$$AuthUserModelImplToJson(_$AuthUserModelImpl instance) =>
       'id': instance.id,
       'email': instance.email,
       'token': instance.token,
+      'refresh_token': instance.refreshToken,
     };
